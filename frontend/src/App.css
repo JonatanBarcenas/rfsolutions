@@ -1,0 +1,165 @@
+/* Estilos futuristas */
+body {
+  margin: 0;
+  font-family: 'Courier New', monospace;
+  background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+  color: #00ff88;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  font-size: 3em;
+  text-shadow: 0 0 20px #00ff88, 0 0 40px #00ff88;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 20px #00ff88; }
+  to { text-shadow: 0 0 30px #00ff88, 0 0 40px #00ff88; }
+}
+
+.header p {
+  font-size: 1.2em;
+  color: #a8ff78;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.map-container {
+  border: 2px solid #00ff88;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  background: rgba(0, 255, 136, 0.1);
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #00ff88;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #00ff88;
+  font-weight: bold;
+}
+
+.form input {
+  padding: 10px;
+  border: 1px solid #00ff88;
+  border-radius: 5px;
+  background: #1a1a2e;
+  color: #00ff88;
+  font-size: 1em;
+}
+
+.form input:focus {
+  outline: none;
+  box-shadow: 0 0 10px #00ff88;
+}
+
+.form button {
+  padding: 12px 24px;
+  background: linear-gradient(45deg, #00ff88, #00aaff);
+  border: none;
+  border-radius: 5px;
+  color: #0f0f23;
+  font-size: 1.1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.form button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+}
+
+.form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error {
+  color: #ff6b6b;
+  text-align: center;
+  font-weight: bold;
+}
+
+.results {
+  background: rgba(0, 255, 136, 0.1);
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #00ff88;
+  animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.results h2 {
+  color: #00aaff;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.data-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.data-grid div {
+  background: rgba(0, 170, 255, 0.1);
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #00aaff;
+}
+
+.results h3 {
+  color: #ffaa00;
+  margin-top: 20px;
+}
+
+.results p {
+  background: rgba(255, 170, 0, 0.1);
+  padding: 15px;
+  border-radius: 5px;
+  border: 1px solid #ffaa00;
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header h1 {
+    font-size: 2em;
+  }
+  .data-grid {
+    grid-template-columns: 1fr;
+  }
+}
